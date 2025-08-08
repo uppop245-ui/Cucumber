@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cucumbers — Fresh & Simple</title>
+  <meta name="description" content="A tiny fan site for cucumbers: tips, recipes, and growing notes." />
+  <style>
+    :root{
+      --bg:#f6fff6; --card:#ffffff; --accent:#3aa76d; --muted:#6b6b6b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#f0fff2 0%,var(--bg) 100%);
+      color:#0b2620; -webkit-font-smoothing:antialiased;
+      padding:18px;
+      display:flex; align-items:flex-start; justify-content:center;
+    }
+    .wrap{max-width:820px; width:100%;}
+    header{
+      display:flex; gap:12px; align-items:center; margin-bottom:14px;
+    }
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;font-size:34px;
+      background:linear-gradient(135deg,#dff7ea,#bff0d4); box-shadow:0 6px 20px rgba(10, 80, 50, .06);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(10,20,10,.03)}
+    .btn{
+      display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;
+      font-weight:600;font-size:14px;
+    }
+    ul{padding-left:18px;margin:8px 0}
+    .big-emoji{font-size:56px;margin-left:auto}
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+    /* responsive */
+    @media(min-width:760px){ .grid{grid-template-columns:1fr 320px} }
+    /* small interactive styles */
+    .recipe-list li{margin:6px 0}
+    .grow-tips li{margin:6px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">🥒</div>
+      <div>
+        <h1>Cucumbers — Fresh & Simple</h1>
+        <p class="lead">Quick facts, recipes, and growing tips for cucumber lovers.</p>
+      </div>
+      <div class="big-emoji" aria-hidden="true">🌿</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Why cucumbers?</h2>
+        <p>Cucumbers are crisp, hydrating, and versatile. Great raw in salads, sliced on sandwiches, or pickled for long-term storage.</p>
+
+        <h3>Quick facts</h3>
+        <ul>
+          <li>Water-rich — about 95% water.</li>
+          <li>Low calorie, high refreshment value.</li>
+          <li>Many varieties: slicing, pickling, and mini/European types.</li>
+        </ul>
+
+        <h3>Top recipes</h3>
+        <ul class="recipe-list">
+          <li><strong>Cucumber & Yogurt Dip:</strong> Greek yogurt, grated cucumber, lemon, dill, garlic.</li>
+          <li><strong>Quick Pickles:</strong> Vinegar, water, sugar, salt, sliced cucumber, dill & garlic — chill 1 hour.</li>
+          <li><strong>Cucumber Salad:</strong> sliced cucumber, red onion, rice vinegar, sesame oil, chili flake.</li>
+        </ul>
+
+        <h3>Storage tip</h3>
+        <p>Keep whole cucumbers in the fridge crisper. Slice just before eating for maximum crunch.</p>
+      </section>
+
+      <aside class="card">
+        <h3>Growing tips</h3>
+        <ul class="grow-tips">
+          <li>Plant in full sun, well-draining soil.</li>
+          <li>Space vines 36–60 in. or use vertical trellis for compact gardens.</li>
+          <li>Water consistently — avoid letting soil dry out completely.</li>
+        </ul>
+
+        <h3>Fun tools</h3>
+        <p>Want to show a friend? <a class="btn" id="shareBtn" href="#">Share this page</a></p>
+
+        <h3>Contact</h3>
+        <p style="font-size:13px;color:var(--muted)">Made with 🥒 — put your name here.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Tip: Add this page to your Home Screen for easy access (Share → Add to Home Screen).</p>
+    </footer>
+  </div>
+
+  <script>
+    // small iOS-friendly share fallback
+    document.getElementById('shareBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      if (navigator.share) {
+        navigator.share({title:document.title, text:'Check out this cucumber page!', url:location.href})
+          .catch(()=>{alert('Share cancelled')});
+      } else {
+        // fallback: copy URL
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function(){
+            alert('URL copied to clipboard — paste to share!');
+          });
+        } else {
+          alert('No native share supported — copy the URL from the address bar.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
